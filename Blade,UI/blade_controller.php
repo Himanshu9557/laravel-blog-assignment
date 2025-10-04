@@ -1,0 +1,13 @@
+namespace App\Http\Controllers;
+
+use App\Models\Post;
+use Illuminate\Http\Request;
+
+class PostController extends Controller
+{
+    public function indexView()
+    {
+        $posts = Post::with('author')->withCount('comments')->latest()->get();
+        return view('posts.index', compact('posts'));
+    }
+}
